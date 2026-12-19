@@ -83,7 +83,7 @@ A full manual browser/device pass and the final screenshots/video should be capt
 
 This is a static site. It can be deployed by importing the repository into Netlify or Vercel with the project root as the publish/output directory; no build command is required. For Netlify Drop, drag the project folder contents into the deploy area. Keep the repository public for review.
 
-Capture the five screens at desktop and mobile widths and record a 1–2 minute walkthrough covering: listing/filter/sort/add variant → bag quantity/price/free-shipping → coupon apply → checkout payment validation → mock success. Include those assets in the final reply to Quickeee along with the public repository and live URL.
+See `docs/PUBLISH.md` for the exact GitHub and deployment steps. Capture the five screens at desktop and mobile widths and record a 1–2 minute walkthrough covering: listing/filter/sort/add variant → bag quantity/price/free-shipping → coupon apply → checkout payment validation → mock success. Include those assets in the final reply to Quickeee along with the public repository and live URL.
 
 ## Thought process and trade-offs
 
