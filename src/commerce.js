@@ -56,3 +56,23 @@ export function isValidCard(card, now = new Date()) {
 export function isCodEligible(amount) {
   return amount < 5000;
 }
+
+export function formatProductVariant(size, color) {
+  const cleanSize = String(size || '').trim();
+  const cleanColor = String(color || '').trim();
+  return cleanColor ? `${cleanSize} · ${cleanColor}` : cleanSize;
+}
+
+export function parseProductVariant(value, sizes = [], colors = []) {
+  const raw = String(value || '').trim();
+  const separator = raw.indexOf(' · ');
+  if (separator >= 0) {
+    const size = raw.slice(0, separator).trim();
+    const color = raw.slice(separator + 3).trim();
+    if (sizes.includes(size) && colors.includes(color)) return { size, color };
+  }
+  return {
+    size: sizes.includes(raw) ? raw : (sizes[0] || ''),
+    color: colors[0] || ''
+  };
+}
