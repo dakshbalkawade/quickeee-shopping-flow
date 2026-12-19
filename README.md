@@ -77,7 +77,7 @@ Product and editorial images are loaded from Unsplash image URLs. An internet co
 ## QA performed
 
 - JavaScript syntax checked with `node --check src/app.js`.
-- Commerce unit tests: `node --test tests/commerce.test.js` (12 passing, including size/colour variant parsing and legacy cart migration).
+- Commerce unit tests: `node --test tests/commerce.test.js` (14 passing, including size/colour variant parsing, legacy cart migration and cart quantity updates).
 - Static server smoke check: `python3 -m http.server 4173` returns the app shell.
 
 A full manual browser/device pass and the final screenshots/video should be captured on the submission machine before sending the assignment. External image/font loading depends on network availability.
