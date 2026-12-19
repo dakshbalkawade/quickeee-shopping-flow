@@ -76,3 +76,14 @@ export function parseProductVariant(value, sizes = [], colors = []) {
     color: colors[0] || ''
   };
 }
+
+
+export function adjustCartQuantity(cart, productId, variant, delta) {
+  const target = cart.find(item => item.productId === productId && item.variant === variant);
+  if (!target) return cart;
+  const quantity = Number(target.qty) + Number(delta);
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    return cart.filter(item => item !== target);
+  }
+  return cart.map(item => item === target ? { ...item, qty: quantity } : item);
+}
