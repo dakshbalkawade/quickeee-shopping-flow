@@ -20,7 +20,7 @@ The root `render.yaml` is a Blueprint for a Render static site. After the public
 3. Review the `noir-shopping-flow` static site from `render.yaml` and apply the Blueprint.
 4. Wait for the first deploy to finish, then copy the generated `onrender.com` URL.
 
-The Blueprint uses the repository root as the publish directory and a no-op build command; there is no bundler or runtime server.
+The Blueprint copies only `index.html` and `src/` into a clean `publish/` directory before deployment, so `.git`, tests and documentation are not exposed. There is no bundler or runtime server.
 
 Netlify is an alternative: choose **Add new site → Import an existing project**, connect the same repository, leave the build command blank, and use `.` as the publish directory. The included `netlify.toml` sets this up.
 

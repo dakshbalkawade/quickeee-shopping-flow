@@ -2,8 +2,8 @@ services:
   - type: web
     name: noir-shopping-flow
     runtime: static
-    buildCommand: echo "NOIR is a static site; no build step is required"
-    staticPublishPath: .
+    buildCommand: mkdir -p publish && cp index.html publish/ && cp -R src publish/src
+    staticPublishPath: publish
     previews:
       generation: automatic
     headers:
