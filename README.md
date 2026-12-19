@@ -58,7 +58,7 @@ The UI favours small, legible labels and clear hierarchy over decorative dashboa
 
 ## Mock data and safety
 
-The catalogue, coupon rules and saved address are sample data. The payment flow is simulated with a short processing state; it does not contact a payment provider. Do not enter real payment credentials. The sample saved address is editable demo content.
+The catalogue, coupon rules and saved address are sample data. The payment flow is simulated with a short processing state; it does not contact a payment provider. Do not enter real payment credentials. The sample saved address is fictional, editable demo content.
 
 Product and editorial images are loaded from Unsplash image URLs. An internet connection is required for those remote images and Google Fonts; the shopping logic itself runs locally.
 
@@ -74,7 +74,7 @@ Product and editorial images are loaded from Unsplash image URLs. An internet co
 ## QA performed
 
 - JavaScript syntax checked with `node --check src/app.js`.
-- Commerce unit tests: `node --test tests/commerce.test.js` (9 passing).
+- Commerce unit tests: `node --test tests/commerce.test.js` (10 passing).
 - Static server smoke check: `python3 -m http.server 4173` returns the app shell.
 
 A full manual browser/device pass and the final screenshots/video should be captured on the submission machine before sending the assignment. External image/font loading depends on network availability.
