@@ -40,7 +40,7 @@ The UI favours small, legible labels and clear hierarchy over decorative dashboa
 ## Commerce rules
 
 - All amounts are displayed in Indian rupees with Indian digit grouping.
-- Delivery is free when the post-coupon amount is at least ₹999; otherwise it is ₹49.
+- Delivery is free when the post-coupon amount is above ₹999; otherwise it is ₹49.
 - Coupon eligibility is evaluated against the item subtotal after product discounts and before delivery.
 - Only one coupon can be active. If cart edits make its minimum spend invalid, it is automatically removed.
 - Percentage coupons respect their stated maximum discount.

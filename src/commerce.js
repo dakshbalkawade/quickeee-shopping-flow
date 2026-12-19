@@ -14,7 +14,7 @@ export function couponSavings(subtotal, coupon) {
 }
 
 export function deliveryFee(afterDiscounts) {
-  return afterDiscounts >= 999 ? 0 : 49;
+  return afterDiscounts > 999 ? 0 : 49;
 }
 
 export function isValidUpiId(value) {
