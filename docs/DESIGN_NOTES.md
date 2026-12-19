@@ -11,8 +11,8 @@ Build the final five moments of a purchase as one coherent retail experience. Th
 - **Motion:** small hover lift, image zoom, marquee, modal entrance and confirmation check. Reduced-motion preference is respected.
 
 ## Interaction decisions
-- Variant selection happens before adding an item, so the bag never contains an unspecified size.
-- A variant can be changed in the bag without changing the quantity. If the new variant already exists, quantities merge instead of creating duplicate rows.
+- Size and colour selection happen before adding an item, so the bag never contains an unspecified variant. Existing size-only cart entries migrate to the product’s first listed colour.
+- A size or colour can be changed in the bag without changing the quantity. If the new variant already exists, quantities merge instead of creating duplicate rows.
 - Cart quantities, discounts and delivery recalculate from one source of truth after every edit.
 - A coupon is evaluated against the discounted item subtotal; an invalidated coupon is removed if the bag falls below its minimum.
 - The checkout payment action is disabled until the selected method and address are valid. Payment processing has a guard against repeated taps.
