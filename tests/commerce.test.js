@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatINR, percentOff, couponSavings, deliveryFee, isValidUpiId, detectCardBrand, passesLuhn, isValidCard, isCodEligible, formatProductVariant, parseProductVariant } from '../src/commerce.js';
+import { formatINR, percentOff, couponSavings, deliveryFee, isValidUpiId, detectCardBrand, passesLuhn, isValidCard, isCodEligible, formatProductVariant, parseProductVariant, adjustCartQuantity } from '../src/commerce.js';
 
 test('Indian currency formatting uses Indian grouping',()=>assert.equal(formatINR(12499),'₹12,499'));
 test('discount percentage is rounded to nearest integer',()=>assert.equal(percentOff(2499,3499),29));
@@ -23,4 +23,23 @@ test('product variants preserve both selected size and colour',()=>{
 
 test('legacy size-only cart variants migrate to the first available colour',()=>{
   assert.deepEqual(parseProductVariant('UK 8',['UK 7','UK 8'],['Signal red','Bone']),{size:'UK 8',color:'Signal red'});
+});
+
+test('bag quantity controls update the matching product and variant only',()=>{
+  const cart=[
+    {productId:10,variant:'One size · Natural',qty:1},
+    {productId:11,variant:'M · Cream',qty:1}
+  ];
+  const increased=adjustCartQuantity(cart,10,'One size · Natural',1);
+  assert.equal(increased[0].qty,2);
+  assert.equal(increased[1].qty,1);
+  const decreased=adjustCartQuantity(increased,10,'One size · Natural',-1);
+  assert.equal(decreased[0].qty,1);
+  const removed=adjustCartQuantity(decreased,10,'One size · Natural',-1);
+  assert.deepEqual(removed,[cart[1]]);
+});
+test('missing cart line and zero delta do not alter the cart',()=>{
+  const cart=[{productId:1,variant:'M · Ink',qty:2}];
+  assert.equal(adjustCartQuantity(cart,2,'L · Ash',1),cart);
+  assert.equal(adjustCartQuantity(cart,1,'M · Ink',0)[0].qty,2);
 });
