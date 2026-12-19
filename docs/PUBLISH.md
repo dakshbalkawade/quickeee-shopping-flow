@@ -1,30 +1,26 @@
 # Publish checklist
 
-## 1. Create the public GitHub repository
+## 1. Publish the full source and Git history to GitHub
 
-Create an empty **public** repository named `quickeee-shopping-flow` under the GitHub account `dakshbalkawade`. Do not initialise it with a README, licence or `.gitignore` because this project already has those files and a local commit history.
+Public repository: https://github.com/dakshbalkawade/quickeee-shopping-flow
 
-Then run `scripts/publish-github.ps1` from PowerShell in the project folder. It adds the expected remote and pushes the existing local commit history; it stops safely if the remote already points somewhere else.
+The repository has been created and contains temporary setup commits from the remote preparation. The included PowerShell helper checks that the remote still points to one of those exact temporary commits, then uses a force-with-lease push to replace only that scaffold with this project's complete local history. It refuses to overwrite any other remote changes.
 
-Equivalent commands, from the project folder:
+From PowerShell, inside the extracted \`noir-store\` project folder, run:
 
-```bash
-git remote add origin https://github.com/dakshbalkawade/quickeee-shopping-flow.git
-git push -u origin main
-```
+\`\`\`powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-github.ps1
+\`\`\`
 
-## 2. Deploy on Render
+Keep the included \`.git\` directory when extracting the full source ZIP; it contains the nine-step development history. The helper adds the expected \`origin\` remote if needed and pushes \`main\`.
 
-The root `render.yaml` is a Blueprint for a Render static site. After the public GitHub repository is pushed:
+## 2. Live deployment
 
-1. Open the Render Dashboard and choose **New → Blueprint**.
-2. Connect `dakshbalkawade/quickeee-shopping-flow`.
-3. Review the `noir-shopping-flow` static site from `render.yaml` and apply the Blueprint.
-4. Wait for the first deploy to finish, then copy the generated `onrender.com` URL.
+Netlify live site: https://cute-narwhal-9c7069.netlify.app/
 
-The Blueprint copies only `index.html` and `src/` into a clean `publish/` directory before deployment, so `.git`, tests and documentation are not exposed. There is no bundler or runtime server.
+The production and deploy-preview visibility settings are public. The site was opened in a private/incognito browser window without signing in.
 
-Netlify is an alternative. For the quickest one-off live URL, use [Netlify Drop](https://app.netlify.com/drop) and upload the separate `noir-netlify-drop.zip` export supplied with this handoff; it contains only `index.html` and `src/`. For Git-connected continuous deployment, choose **Add new project → Import an existing project**, connect the same repository, leave the build command blank, and use `.` as the publish directory. The included `netlify.toml` sets this up.
+The root \`render.yaml\` is an optional Render Blueprint for a static site. It copies only \`index.html\` and \`src/\` into a clean \`publish/\` directory before deployment, so Git metadata, tests and documentation are not exposed. Netlify is already deployed; no additional hosting setup is needed for the live demo.
 
 ## 3. Capture evidence
 

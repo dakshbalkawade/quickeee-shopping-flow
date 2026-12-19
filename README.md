@@ -5,6 +5,9 @@ A responsive, five-screen shopping experience created for the Quickeee Software 
 **Store concept:** NOIR — considered streetwear and everyday objects.  
 **Stack:** Vanilla JavaScript (ES modules), HTML5, CSS3, browser LocalStorage. No framework, build step, backend, payment gateway, or third-party runtime dependency.
 
+**Live demo:** https://cute-narwhal-9c7069.netlify.app/  
+**Public source:** https://github.com/dakshbalkawade/quickeee-shopping-flow
+
 ## Run locally
 
 Requirements: Python 3 (or any static file server) and a modern browser.
