@@ -11,14 +11,18 @@ git remote add origin https://github.com/dakshbalkawade/quickeee-shopping-flow.g
 git push -u origin main
 ```
 
-## 2. Deploy the live site
+## 2. Deploy on Render
 
-In Netlify, choose **Add new site → Import an existing project**, connect the GitHub repository, and use:
+The root `render.yaml` is a Blueprint for a Render static site. After the public GitHub repository is pushed:
 
-- Build command: leave blank
-- Publish directory: `.`
+1. Open the Render Dashboard and choose **New → Blueprint**.
+2. Connect `dakshbalkawade/quickeee-shopping-flow`.
+3. Review the `noir-shopping-flow` static site from `render.yaml` and apply the Blueprint.
+4. Wait for the first deploy to finish, then copy the generated `onrender.com` URL.
 
-The included `netlify.toml` also sets the publish directory. Vercel can deploy the same static root without a build step.
+The Blueprint uses the repository root as the publish directory and a no-op build command; there is no bundler or runtime server.
+
+Netlify is an alternative: choose **Add new site → Import an existing project**, connect the same repository, leave the build command blank, and use `.` as the publish directory. The included `netlify.toml` sets this up.
 
 ## 3. Capture evidence
 

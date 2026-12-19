@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: noir-shopping-flow
+    runtime: static
+    buildCommand: echo "NOIR is a static site; no build step is required"
+    staticPublishPath: .
+    previews:
+      generation: automatic
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY

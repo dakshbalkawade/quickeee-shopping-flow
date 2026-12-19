@@ -28,7 +28,7 @@ The project has no npm runtime dependencies. `package.json` only provides conven
 1. **Product listing** — 12 products; product image, brand, name, current price, MRP and discount; category filters; search; sort by price ascending/descending and discount; variant picker; live bag count; image loading and empty search states.
 2. **Bag** — editable quantities and variants, remove item, MRP total, product discount, coupon discount, delivery fee, payable total, free-delivery progress, applied coupon removal, empty bag state.
 3. **Coupons** — five offers split into available/unavailable based on current item subtotal; flat and capped percentage offers; minimum order, expiry, unlock gap, manual code entry and validation; one active coupon at a time.
-4. **Checkout** — editable/addable mock delivery address; UPI app options and UPI ID validation; card number grouping, Visa/Mastercard/RuPay detection, expiry/CVV/name validation; popular net-banking quick picks plus more banks; COD restricted to orders below ₹5,000; sticky-feeling order summary and disabled-until-valid pay action; simulated processing state blocks repeat taps.
+4. **Checkout** — editable/addable mock delivery address; UPI app options and UPI ID validation; card number grouping, Visa/Mastercard/RuPay detection, expiry/CVV/name validation; popular net-banking quick picks plus more banks; COD restricted to orders below ₹5,000; sticky order summary (desktop side panel and compact mobile total bar) and disabled-until-valid pay action; simulated processing state blocks repeat taps.
 5. **Success** — confirmed order reference, amount paid / amount due on delivery, payment method, date/time, item summary and estimated delivery; continue shopping clears cart and coupon.
 
 ## Design direction
